@@ -7,7 +7,6 @@ services:
       - la-liste-a-mamie-network
     ports:
       - "3016:80"
-      - "3017:443"
 
 networks:
   la-liste-a-mamie-network:

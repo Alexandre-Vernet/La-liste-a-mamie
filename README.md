@@ -6,14 +6,16 @@
 
 Une application de liste de courses simple, rapide et agréable à utiliser — avec
 quantités, suggestions de produits, un catalogue de 554 produits (alimentaire et
-non-alimentaire) classés par rayon, chacun avec son emoji, et une installation en PWA.
+non-alimentaire) classés par rayon, chacun avec son emoji, les fruits et légumes
+triés par saison, et une installation en PWA.
 
 <p align="center">
-  <img src="docs/screenshots/bottom-nav.png" width="320" alt="Menu de navigation en bas d'écran entre « Ma liste » et « Produits »" />
+  <img src="docs/screenshots/bottom-nav.png" width="320" alt="Menu de navigation en bas d'écran entre « Ma liste », « Produits » et « De saison »" />
 </p>
 
-Deux pages, accessibles via le menu du bas : **Ma liste**, pour les courses en
-cours, et **Produits**, le catalogue complet à parcourir.
+Trois pages, accessibles via le menu du bas : **Ma liste**, pour les courses en
+cours, **Produits**, le catalogue complet à parcourir, et **De saison**, les fruits
+et légumes triés par saison.
 
 ## La liste de courses
 
@@ -81,6 +83,25 @@ la même annulation que depuis la liste elle-même.
 <p align="center">
   <img src="docs/screenshots/catalog-remove-undo.png" width="260" alt="Recliquer sur un produit déjà ajouté le retire de la liste, avec un bandeau Annuler" />
 </p>
+
+## Les fruits et légumes de saison
+
+La page « De saison » ne montre que des fruits et légumes — pas de viande, de
+crémerie ou d'autres rayons — triés par saison (printemps, été, automne, hiver)
+d'après le
+[calendrier de saisonnalité de Greenpeace](https://www.greenpeace.fr/guetteur/calendrier/).
+Elle s'ouvre directement sur la saison en cours. Les produits disponibles toute
+l'année (carotte, oignon…) ou sans saison française (fruits exotiques importés) ont
+leur propre rubrique « Toute l'année ».
+
+<p align="center">
+  <img src="docs/screenshots/season-page.png" width="260" alt="Page « De saison » : fruits et légumes d'automne, avec les onglets Printemps/Été/Automne/Hiver" />
+  <img src="docs/screenshots/season-burst.png" width="260" alt="Changer de saison déclenche une pluie d'emojis (flocons, papillons…) assortis à la saison choisie" />
+</p>
+
+Changer de saison déclenche une petite pluie d'emojis assortis (pétales au
+printemps, flocons en hiver…), et des particules du même thème flottent en continu
+en arrière-plan — façon confettis, mais pour les fruits et légumes.
 
 ## Une icône pour chaque article
 

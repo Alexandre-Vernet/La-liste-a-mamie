@@ -1,0 +1,85 @@
+<main class="card season-page">
+  <div class="particles" aria-hidden="true">
+    @for (particle of particles(); track particle.id) {
+      <span
+        class="particle"
+        [style.left.%]="particle.left"
+        [style.animation-delay.s]="particle.delay"
+        [style.animation-duration.s]="particle.duration"
+        [style.font-size.rem]="particle.size"
+        >{{ particle.emoji }}</span
+      >
+    }
+  </div>
+
+  <header>
+    <h1>
+      <span class="icon" aria-hidden="true">{{ headerIcon() }}</span>
+      <span>De saison</span>
+    </h1>
+    <p class="summary">{{ summary() }}</p>
+  </header>
+
+  <nav class="season-tabs" aria-label="Choisir une saison">
+    @for (tab of seasonTabs; track tab.value) {
+      <button
+        type="button"
+        class="season-tab"
+        [class.active]="tab.value === selectedSeason()"
+        [attr.aria-pressed]="tab.value === selectedSeason()"
+        (click)="selectSeason(tab.value)"
+      >
+        <span class="tab-icon" aria-hidden="true">{{ tab.icon }}</span>
+        <span>{{ tab.label }}</span>
+      </button>
+    }
+  </nav>
+
+  @for (group of groups(); track group.slug) {
+    <section class="category">
+      <h2>{{ group.name }}</h2>
+      @if (group.products.length > 0) {
+        <div class="products">
+          @for (product of group.products; track product.name) {
+            <button
+              type="button"
+              class="product"
+              [class.added]="product.added"
+              [attr.aria-pressed]="product.added"
+              [attr.aria-label]="product.actionLabel"
+              (click)="toggle(product.name)"
+            >
+              <span class="icon" aria-hidden="true">{{ product.icon }}</span>
+              <span class="label">{{ product.name }}</span>
+            </button>
+          }
+        </div>
+      } @else {
+        <p class="empty">Aucun produit de cette saison dans le catalogue pour l'instant.</p>
+      }
+    </section>
+  }
+
+  @if (burst().length) {
+    <div class="burst" aria-hidden="true">
+      @for (piece of burst(); track piece.id) {
+        <span
+          class="burst-piece"
+          [style.left.%]="piece.left"
+          [style.animation-delay.s]="piece.delay"
+          [style.transform]="piece.rotate"
+          >{{ piece.emoji }}</span
+        >
+      }
+    </div>
+  }
+</main>
+
+<p class="hint">Appuyez sur un produit pour l'ajouter à votre liste</p>
+
+@if (pendingUndo(); as pending) {
+  <div class="undo-toast" role="status">
+    <span>{{ pending.message }}</span>
+    <button type="button" (click)="undo()">Annuler</button>
+  </div>
+}

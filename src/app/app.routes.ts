@@ -10,5 +10,12 @@ export const routes: Routes = [
         (m) => m.GroceryCatalogPage,
       ),
   },
+  {
+    path: 'saison',
+    loadComponent: () =>
+      import('./groceries/grocery-season-page/grocery-season-page').then(
+        (m) => m.GrocerySeasonPage,
+      ),
+  },
   { path: '**', redirectTo: '' },
 ];

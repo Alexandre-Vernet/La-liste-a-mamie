@@ -17,7 +17,10 @@ export class BottomNav {
   protected readonly links: readonly NavLink[] = [
     { path: '/', label: 'Ma liste', exact: true },
     { path: '/produits', label: 'Produits', exact: false },
+    { path: '/saison', label: 'De saison', exact: false },
   ];
+
+  protected readonly indicatorWidth = `calc((100% - 2rem) / ${this.links.length})`;
 
   protected readonly activeIndex = signal(0);
   protected readonly indicatorTransform = computed(

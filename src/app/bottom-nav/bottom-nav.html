@@ -1,5 +1,13 @@
-<nav class="bottom-nav" aria-label="Navigation principale">
-  <span class="indicator" [style.transform]="indicatorTransform()"></span>
+<nav
+  class="bottom-nav"
+  aria-label="Navigation principale"
+  [style.grid-template-columns]="'repeat(' + links.length + ', 1fr)'"
+>
+  <span
+    class="indicator"
+    [style.width]="indicatorWidth"
+    [style.transform]="indicatorTransform()"
+  ></span>
 
   @for (link of links; track link.path; let i = $index) {
     <a
@@ -69,6 +77,24 @@
               fill="none"
               stroke="currentColor"
               stroke-width="1.6"
+            />
+          </svg>
+        }
+        @case ('/saison') {
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M12 21C6 17 4 12.5 6.5 7.5 9 3 15 3 17.5 7.5 20 12.5 18 17 12 21Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 21V9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
             />
           </svg>
         }

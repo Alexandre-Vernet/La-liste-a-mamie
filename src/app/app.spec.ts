@@ -24,7 +24,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('La liste à mamie');
-    expect(fixture.nativeElement.querySelectorAll('.bottom-nav .tab')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('.bottom-nav .tab')).toHaveLength(3);
   });
 
   it('should navigate to the product catalog when tapping the nav link', async () => {
@@ -41,5 +41,20 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Tous les produits');
+  });
+
+  it('should navigate to the seasonal page when tapping the nav link', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const seasonLink: HTMLAnchorElement = fixture.nativeElement.querySelector('a[href="/saison"]');
+    seasonLink.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('De saison');
   });
 });
