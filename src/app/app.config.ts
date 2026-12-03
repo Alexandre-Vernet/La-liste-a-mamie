@@ -9,6 +9,7 @@ import { provideRouter, withViewTransitions } from '@angular/router';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 import { AppBadgeService } from './app-badge/app-badge.service';
+import { SeoService } from './seo/seo.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideAppInitializer(() => {
       inject(AppBadgeService);
+      inject(SeoService);
     }),
   ],
 };

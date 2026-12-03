@@ -68,13 +68,31 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   l'app installée (Badging API) avec `GroceryService.remaining()`. Instancié au
   démarrage via `provideAppInitializer` dans `app.config.ts`, pas par `App`
   (voir la section [PWA](#pwa) plus bas).
-- `src/app/app.ts` / `app.html` / `app.scss` — coquille de l'app : `<router-outlet>`
-  + menu du bas. Ne contient aucune logique métier.
+- `src/app/seo/seo.service.ts` — met à jour, à chaque navigation, la balise
+  `<meta name="description">` (et ses équivalents `og:description`/
+  `twitter:description`), le `<link rel="canonical">` et `og:url` d'après l'URL
+  et la donnée `data.description` déclarée sur chaque route dans
+  `app.routes.ts`. Instancié au démarrage via `provideAppInitializer` dans
+  `app.config.ts`, comme `AppBadgeService`. Le domaine canonique
+  (`https://la-liste-a-mamie.alexandre-vernet.fr`) est dupliqué dans
+  `SeoService` et dans les balises statiques de `src/index.html`
+  (Open Graph/Twitter/JSON-LD/canonical par défaut, utilisées pour l'aperçu
+  avant que l'app ne se charge) : garder les deux synchronisés si le domaine
+  change. Chaque route ajoutée doit avoir un `title` et une `data.description`
+  pour rester correctement référencée.
+- `src/app/app.ts` / `app.html` / `app.scss` — coquille de l'app : `<router-outlet>` +
+  menu du bas. Ne contient aucune logique métier.
 - `src/app/app.routes.ts` — déclaration des routes (une page = un composant).
 - `src/styles.scss` — variables de thème **et** classes partagées entre pages
   (`.page`, `.card`, `h1`, `.date`, `.summary`, `.hint`) : évite de dupliquer ces
   styles dans chaque page.
 - `public/manifest.webmanifest`, `public/icons/` — manifeste et icônes de la PWA.
+- `public/robots.txt`, `public/sitemap.xml` — référencement : autorisent
+  l'indexation et déclarent les trois routes (`/`, `/produits`, `/saison`).
+  `public/og-image.png` (1200×630, générée par
+  `scripts/generate-og-image.py`, à relancer si le logo change) — image
+  utilisée par les balises Open Graph/Twitter Card de `src/index.html` pour
+  l'aperçu affiché au partage d'un lien vers l'app.
 - `ngsw-config.json` — configuration du service worker (fichiers mis en cache).
 - `Dockerfile` / `nginx.conf` — image de production (build Angular servi par nginx).
   `nginx.conf` sert `index.html`, `ngsw.json`, `ngsw-worker.js` et le manifeste en
@@ -364,7 +382,7 @@ L'application est installable et fonctionne hors-ligne grâce à
 - Pas de one-liner qui enchaîne plusieurs opérations (ex. ne pas écrire
   `if (added) input.value = '';` sur une ligne — cf. règle sur les accolades).
 - Des noms explicites plutôt que des commentaires : un commentaire n'est utile que pour
-  expliquer un *pourquoi* non évident (contrainte cachée, contournement), jamais pour
+  expliquer un _pourquoi_ non évident (contrainte cachée, contournement), jamais pour
   répéter ce que le code dit déjà.
 
 ### Pages et navigation
