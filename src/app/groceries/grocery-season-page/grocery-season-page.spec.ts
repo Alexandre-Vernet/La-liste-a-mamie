@@ -95,6 +95,50 @@ describe('GrocerySeasonPage', () => {
     expect(button.classList.contains('added')).toBe(true);
   });
 
+  it('should no longer highlight a product once it has been purchased', async () => {
+    const fixture = TestBed.createComponent(GrocerySeasonPage);
+    await fixture.whenStable();
+
+    productButton(fixture, 'carotte').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(productButton(fixture, 'carotte').classList.contains('added')).toBe(true);
+
+    const service = TestBed.inject(GroceryService);
+    const carotte = service.visible().find((item) => item.name === 'carotte')!;
+    service.toggle(carotte.id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.visible().some((item) => item.name === 'carotte')).toBe(true);
+    expect(productButton(fixture, 'carotte').classList.contains('added')).toBe(false);
+  });
+
+  it('should put a purchased product back on the list on click, instead of failing to re-add it', async () => {
+    const fixture = TestBed.createComponent(GrocerySeasonPage);
+    await fixture.whenStable();
+
+    productButton(fixture, 'carotte').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const service = TestBed.inject(GroceryService);
+    const carotte = service.visible().find((item) => item.name === 'carotte')!;
+    service.toggle(carotte.id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(productButton(fixture, 'carotte').classList.contains('added')).toBe(false);
+
+    productButton(fixture, 'carotte').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.visible().filter((item) => item.name === 'carotte')).toHaveLength(1);
+    expect(service.visible().find((item) => item.name === 'carotte')?.done).toBe(false);
+    expect(productButton(fixture, 'carotte').classList.contains('added')).toBe(true);
+  });
+
   it('should remove an already-added product on a second click, with an undo', async () => {
     const fixture = TestBed.createComponent(GrocerySeasonPage);
     await fixture.whenStable();

@@ -67,6 +67,10 @@ export class GroceryListPage {
       .map((name) => ({ name, icon: groceryIcon(name) }));
   });
 
+  protected readonly frequentProducts = computed<readonly Suggestion[]>(() =>
+    this.groceryService.frequentSuggestions().map((name) => ({ name, icon: groceryIcon(name) })),
+  );
+
   protected readonly activeGroups = computed<readonly GroceryGroup[]>(() =>
     groupGroceriesByCategory(this.groceryService.visible().filter((grocery) => !grocery.done)),
   );

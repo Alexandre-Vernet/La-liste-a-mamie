@@ -88,6 +88,25 @@
     <p class="error">Cet article est déjà dans la liste.</p>
   }
 
+  @if (frequentProducts().length > 0) {
+    <section class="frequent">
+      <h2 class="group-title">Souvent achetés</h2>
+      <div class="frequent-chips">
+        @for (product of frequentProducts(); track product.name) {
+          <button
+            type="button"
+            class="frequent-chip"
+            [attr.aria-label]="'Ajouter ' + product.name + ' à la liste'"
+            (click)="groceryService.add(product.name)"
+          >
+            <span class="chip-icon" aria-hidden="true">{{ product.icon }}</span>
+            <span class="chip-name">{{ product.name }}</span>
+          </button>
+        }
+      </div>
+    </section>
+  }
+
   @if (groceryService.total() > 0) {
     <nav class="filters">
       @for (f of filters; track f.value) {

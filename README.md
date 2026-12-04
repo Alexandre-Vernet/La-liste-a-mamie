@@ -5,9 +5,10 @@
 </p>
 
 Une application de liste de courses simple, rapide et agréable à utiliser — avec
-quantités, suggestions de produits, un catalogue de 554 produits (alimentaire et
-non-alimentaire) classés par rayon, chacun avec son emoji, les fruits et légumes
-triés par saison, et une installation en PWA.
+quantités, suggestions de produits, un rappel des produits souvent achetés, un
+catalogue de 554 produits (alimentaire et non-alimentaire) classés par rayon,
+chacun avec son emoji, les fruits et légumes triés par saison, et une
+installation en PWA.
 
 <p align="center">
   <img src="docs/screenshots/bottom-nav.png" width="320" alt="Menu de navigation en bas d'écran entre « Ma liste », « Produits » et « De saison »" />
@@ -38,6 +39,18 @@ par erreur.
 
 <p align="center">
   <img src="docs/screenshots/list-remove-undo.png" width="260" alt="Supprimer un article affiche un bandeau « Annuler » pendant quelques secondes" />
+</p>
+
+## Les produits souvent achetés
+
+Dès qu'un produit a été ajouté à la liste au moins trois fois (lait, œufs,
+beurre…), il apparaît sous le champ d'ajout dans une section « Souvent
+achetés » : un clic suffit pour le remettre dans la liste, sans retaper son
+nom. Le produit s'efface de cette section dès qu'il est déjà dans la liste, et
+toute suppression derrière reste annulable comme ailleurs dans l'app.
+
+<p align="center">
+  <img src="docs/screenshots/frequent-products.png" width="260" alt="Section « Souvent achetés » sous le champ d'ajout, avec des puces lait, œuf, beurre et yaourt à ajouter en un clic" />
 </p>
 
 ## Suggestions et recherche intelligente

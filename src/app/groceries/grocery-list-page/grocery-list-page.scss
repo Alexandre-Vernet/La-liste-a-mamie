@@ -143,6 +143,45 @@
   animation: enter 0.2s ease-out;
 }
 
+.frequent {
+  margin: -0.25rem 0 1.25rem;
+}
+
+.frequent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.frequent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.chip-icon {
+  font-size: 1rem;
+}
+
 .filters {
   display: flex;
   gap: 0.25rem;
