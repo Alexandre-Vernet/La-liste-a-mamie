@@ -321,6 +321,39 @@ describe('GroceryListPage', () => {
     expect(fixture.nativeElement.querySelector('app-grocery-item')?.textContent).toContain('pain');
   });
 
+  it('should show a chip for a product added often enough and add it on click', async () => {
+    const service = TestBed.inject(GroceryService);
+    for (let i = 0; i < 3; i++) {
+      service.add('pain');
+      service.remove(service.visible()[0].id);
+    }
+
+    const fixture = TestBed.createComponent(GroceryListPage);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const chip: HTMLButtonElement = fixture.nativeElement.querySelector('.frequent-chip');
+    expect(chip.querySelector('.chip-name')?.textContent?.trim()).toBe('pain');
+
+    chip.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.visible().some((item) => item.name === 'pain')).toBe(true);
+  });
+
+  it('should not show a product as frequent before it was added enough times', async () => {
+    const service = TestBed.inject(GroceryService);
+    service.add('pain');
+    service.remove(service.visible()[0].id);
+
+    const fixture = TestBed.createComponent(GroceryListPage);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.frequent-chip')).toBeNull();
+  });
+
   it('should show the empty message when the current filter has nothing to show', async () => {
     const service = TestBed.inject(GroceryService);
     service.add('carotte');

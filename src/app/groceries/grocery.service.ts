@@ -1,13 +1,21 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { Filter, Grocery } from './grocery.model';
 import { normalize } from './grocery-dictionary';
+import {
+  FrequencyRecord,
+  frequentSuggestions as toFrequentSuggestions,
+  incrementFrequency,
+  parseStoredFrequencies,
+} from './grocery-frequency';
 import { MAX_NAME_LENGTH, MAX_QUANTITY, parseStoredGroceries } from './grocery-storage';
 
 const STORAGE_KEY = 'groceries';
+const FREQUENCY_STORAGE_KEY = 'groceryFrequency';
 
 @Injectable({ providedIn: 'root' })
 export class GroceryService {
   private readonly items = signal<Grocery[]>(this.load());
+  private readonly frequencies = signal<FrequencyRecord>(this.loadFrequencies());
 
   readonly filter = signal<Filter>('all');
 
@@ -32,9 +40,23 @@ export class GroceryService {
   );
   readonly names = computed(() => new Set(this.items().map((i) => normalize(i.name))));
 
+  /** Names of items still to buy, excluding those already marked as purchased. */
+  readonly activeNames = computed(
+    () => new Set(this.items().filter((i) => !i.done).map((i) => normalize(i.name))),
+  );
+
+  /** Products added often enough to count as a habit, not currently on the list. */
+  readonly frequentSuggestions = computed<readonly string[]>(() =>
+    toFrequentSuggestions(this.frequencies(), this.names()),
+  );
+
   constructor() {
     effect(() => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items()));
+    });
+
+    effect(() => {
+      localStorage.setItem(FREQUENCY_STORAGE_KEY, JSON.stringify(this.frequencies()));
     });
   }
 
@@ -49,6 +71,9 @@ export class GroceryService {
       { id: crypto.randomUUID(), name: trimmed, quantity: 1, done: false },
       ...items,
     ]);
+
+    this.frequencies.update((frequencies) => incrementFrequency(frequencies, trimmed));
+
     return true;
   }
 
@@ -105,6 +130,24 @@ export class GroceryService {
   }
 
   /**
+   * Puts an already-purchased item back on the list (e.g. re-selecting it from
+   * the catalogue). Returns `false` if no purchased item has that name.
+   */
+  reactivate(name: string): boolean {
+    const normalized = normalize(name);
+    const item = this.items().find((i) => normalize(i.name) === normalized && i.done);
+
+    if (!item) {
+      return false;
+    }
+
+    this.patch(item.id, (i) => ({ ...i, done: false }));
+    this.frequencies.update((frequencies) => incrementFrequency(frequencies, item.name));
+
+    return true;
+  }
+
+  /**
    * Restores removed items (undo). An item that was re-added under the
    * same name in the meantime is not duplicated.
    */
@@ -131,6 +174,11 @@ export class GroceryService {
     return this.hasName(name.trim());
   }
 
+  /** Like `contains`, but ignores items already marked as purchased. */
+  containsActive(name: string): boolean {
+    return this.activeNames().has(normalize(name));
+  }
+
   private clampName(name: string): string {
     return name.trim().slice(0, MAX_NAME_LENGTH);
   }
@@ -150,5 +198,9 @@ export class GroceryService {
 
   private load(): Grocery[] {
     return parseStoredGroceries(localStorage.getItem(STORAGE_KEY));
+  }
+
+  private loadFrequencies(): FrequencyRecord {
+    return parseStoredFrequencies(localStorage.getItem(FREQUENCY_STORAGE_KEY));
   }
 }

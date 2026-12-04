@@ -131,16 +131,22 @@ export class GrocerySeasonPage {
   }
 
   protected toggle(name: string): void {
-    if (!this.groceryService.contains(name)) {
-      this.groceryService.add(name);
+    if (this.groceryService.containsActive(name)) {
+      const removed = this.groceryService.removeByName(name);
+
+      if (removed) {
+        this.offerUndo(removed);
+      }
+
       return;
     }
 
-    const removed = this.groceryService.removeByName(name);
-
-    if (removed) {
-      this.offerUndo(removed);
+    if (this.groceryService.contains(name)) {
+      this.groceryService.reactivate(name);
+      return;
     }
+
+    this.groceryService.add(name);
   }
 
   protected undo(): void {
@@ -156,7 +162,7 @@ export class GrocerySeasonPage {
   }
 
   private toCatalogProduct(name: string): CatalogProduct {
-    const added = this.groceryService.contains(name);
+    const added = this.groceryService.containsActive(name);
 
     return {
       name,

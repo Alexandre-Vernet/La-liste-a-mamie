@@ -43,7 +43,7 @@ export class GroceryCatalogPage {
   private undoTimeout?: ReturnType<typeof setTimeout>;
 
   protected readonly categories = computed<readonly CatalogCategory[]>(() => {
-    const addedNames = this.groceryService.names();
+    const addedNames = this.groceryService.activeNames();
     const query = this.query();
     const normalizedQuery = normalize(query);
     const emojiMatches = new Set(productsByEmoji(query));
@@ -113,16 +113,22 @@ export class GroceryCatalogPage {
   }
 
   protected toggle(name: string): void {
-    if (!this.groceryService.contains(name)) {
-      this.groceryService.add(name);
+    if (this.groceryService.containsActive(name)) {
+      const removed = this.groceryService.removeByName(name);
+
+      if (removed) {
+        this.offerUndo(removed);
+      }
+
       return;
     }
 
-    const removed = this.groceryService.removeByName(name);
-
-    if (removed) {
-      this.offerUndo(removed);
+    if (this.groceryService.contains(name)) {
+      this.groceryService.reactivate(name);
+      return;
     }
+
+    this.groceryService.add(name);
   }
 
   protected undo(): void {

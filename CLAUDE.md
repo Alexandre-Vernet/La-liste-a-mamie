@@ -11,12 +11,32 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
 
 - `src/app/groceries/grocery.model.ts` — modèle `Grocery` et type `Filter`.
 - `src/app/groceries/grocery.service.ts` — état de la liste (signaux + `computed`),
-  toute la logique métier (ajout, suppression, anti-doublon, quantités, filtres).
+  toute la logique métier (ajout, suppression, anti-doublon, quantités, filtres),
+  et le suivi des habitudes d'achat (`frequentSuggestions`, voir
+  `grocery-frequency.ts` ci-dessous) mis à jour à chaque ajout réussi. `names()`/
+  `contains()` portent sur tous les articles (achetés ou non) — pour anti-doublon
+  à l'ajout. `activeNames()`/`containsActive()` ne portent que sur les articles
+  pas encore achetés : à utiliser pour tout ce qui doit refléter « reste à
+  acheter » (ex. surlignage `.added` dans `GroceryCatalogPage`/`GrocerySeasonPage`).
+  `reactivate(name)` remet un article déjà acheté (mais pas encore vidé via
+  « vider ») en « à acheter » (`done: false`) sans créer de doublon — nécessaire
+  car `add()` refuse toujours un nom déjà présent dans la liste, même acheté :
+  resélectionner depuis le catalogue/« De saison » un produit acheté doit passer
+  par `reactivate()`, jamais par `add()`.
 - `src/app/groceries/grocery-storage.ts` — fonction pure `parseStoredGroceries()` :
   relit la liste du `localStorage` sans lui faire confiance (JSON invalide, ancien
   format, champ manquant, quantité hors bornes) et la répare ou écarte l'entrée.
   Porte aussi `MIN_QUANTITY`/`MAX_QUANTITY`. Tout nouveau champ de `Grocery` doit y
   être relu avec une valeur par défaut, pour ne pas casser les listes déjà enregistrées.
+- `src/app/groceries/grocery-frequency.ts` — fonctions pures de suivi des
+  habitudes d'achat : `incrementFrequency` compte chaque ajout d'un produit à
+  la liste (insensible à la casse, clé normalisée), `frequentSuggestions` en
+  déduit les produits ajoutés au moins `MIN_FREQUENT_COUNT` fois et absents de
+  la liste actuelle, du plus au moins fréquent. `parseStoredFrequencies` relit
+  ces compteurs depuis le `localStorage` sans leur faire confiance, sur le
+  même principe que `grocery-storage.ts`. `GroceryService.frequentSuggestions`
+  expose le résultat, affiché par `GroceryListPage` sous forme de puces
+  « Souvent achetés » sous le champ d'ajout.
 - `src/app/groceries/grocery-dictionary.ts` — catalogue de produits courants
   (`GROCERY_CATEGORIES`), dictionnaire à plat dérivé (`GROCERY_DICTIONARY`) et
   fonction pure de suggestion (auto-complétion de l'ajout). `suggestGroceryNames`
@@ -34,7 +54,13 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   plus bas.
 - `src/app/groceries/grocery-item/` — composant d'affichage d'un article de la liste.
 - `src/app/groceries/grocery-list-page/` — page « Ma liste » (formulaire d'ajout,
-  suggestions, filtres, résumé, confettis). Route `/`. Les suggestions s'affichent
+  suggestions, produits fréquents, filtres, résumé, confettis). Route `/`. Sous le
+  champ d'ajout, une section « Souvent achetés » (`.frequent-chips`) affiche en
+  puces cliquables les produits issus de `GroceryService.frequentSuggestions`
+  (déjà exclus s'ils sont dans la liste) ; un clic les ajoute directement via
+  `groceryService.add()`, sans confirmation ni annulation (ce n'est pas une
+  suppression). La section disparaît d'elle-même quand il n'y a plus de
+  suggestion à afficher. Les suggestions s'affichent
   dans un panneau flottant (`.suggestions`, positionné en `absolute` sous le champ
   via un conteneur `.search` en `position: relative`) avec icône + nom par ligne —
   pas de pastilles (« badges ») côte à côte : ne pas réintroduire ce pattern. Les
@@ -48,10 +74,19 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   Les rayons et les produits qu'ils contiennent sont triés par pertinence
   (`matchRank`, partagé avec `suggestGroceryNames`) dès qu'une recherche est en
   cours : le rayon contenant la meilleure correspondance remonte en premier.
-  Un produit déjà ajouté (`.added`) reste cliquable : un second clic le retire de
-  la liste (`toggle()` → `GroceryService.removeByName()`), avec la même
-  annulation (`pendingUndo`/`undo()`/`offerUndo()`) que `grocery-list-page.ts` —
-  ne pas remettre `[disabled]` sur ce bouton.
+  Un produit déjà ajouté et pas encore acheté (`.added`, via
+  `GroceryService.activeNames`/`containsActive()` — pas `names()`/`contains()`,
+  qui comptent aussi les articles achetés) reste cliquable : un second clic le
+  retire de la liste (`toggle()` → `GroceryService.removeByName()`), avec la
+  même annulation (`pendingUndo`/`undo()`/`offerUndo()`) que
+  `grocery-list-page.ts` — ne pas remettre `[disabled]` sur ce bouton. Un
+  produit déjà acheté (coché dans « Ma liste ») n'est **pas** surligné ici : il
+  reste visuellement identique à un produit absent de la liste, pour ne pas
+  laisser croire qu'il reste à acheter — mais un clic dessus le remet en « à
+  acheter » via `GroceryService.reactivate()` (pas `add()`, qui échouerait
+  silencieusement sur ce nom déjà présent dans la liste). `GrocerySeasonPage`
+  (page « De saison ») suit le même principe, via `containsActive()`/
+  `reactivate()` également.
 - `src/app/bottom-nav/` — menu de navigation fixé en bas d'écran (style mobile),
   pour passer d'une page à l'autre.
 - `src/app/theme/theme.service.ts` — thème `light`/`dark` uniquement (pas d'option

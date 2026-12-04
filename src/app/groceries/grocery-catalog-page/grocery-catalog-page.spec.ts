@@ -79,6 +79,69 @@ describe('GroceryCatalogPage', () => {
     expect(service.visible().some((item) => item.name === 'beurre')).toBe(true);
   });
 
+  it('should no longer highlight a product once it has been purchased', async () => {
+    const fixture = TestBed.createComponent(GroceryCatalogPage);
+    await fixture.whenStable();
+
+    const findBeurreButton = (): HTMLButtonElement => {
+      const buttons: HTMLButtonElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('.product'),
+      );
+      return buttons.find(
+        (button) => button.querySelector('.label')?.textContent?.trim() === 'beurre',
+      )!;
+    };
+
+    findBeurreButton().click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(findBeurreButton().classList.contains('added')).toBe(true);
+
+    const service = TestBed.inject(GroceryService);
+    const beurre = service.visible().find((item) => item.name === 'beurre')!;
+    service.toggle(beurre.id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.visible().some((item) => item.name === 'beurre')).toBe(true);
+    expect(findBeurreButton().classList.contains('added')).toBe(false);
+    expect(findBeurreButton().getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('should put a purchased product back on the list on click, instead of failing to re-add it', async () => {
+    const fixture = TestBed.createComponent(GroceryCatalogPage);
+    await fixture.whenStable();
+
+    const findBeurreButton = (): HTMLButtonElement => {
+      const buttons: HTMLButtonElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('.product'),
+      );
+      return buttons.find(
+        (button) => button.querySelector('.label')?.textContent?.trim() === 'beurre',
+      )!;
+    };
+
+    findBeurreButton().click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const service = TestBed.inject(GroceryService);
+    const beurre = service.visible().find((item) => item.name === 'beurre')!;
+    service.toggle(beurre.id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(findBeurreButton().classList.contains('added')).toBe(false);
+
+    findBeurreButton().click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.visible().filter((item) => item.name === 'beurre')).toHaveLength(1);
+    expect(service.visible().find((item) => item.name === 'beurre')?.done).toBe(false);
+    expect(findBeurreButton().classList.contains('added')).toBe(true);
+  });
+
   it('should find "fraise" when searching the 🍓 emoji', async () => {
     const fixture = TestBed.createComponent(GroceryCatalogPage);
     await fixture.whenStable();
