@@ -14,6 +14,14 @@ describe('groceryIcon', () => {
     expect(groceryIcon('salsifis')).toBe('🥬');
   });
 
+  it('should fall back to the sports nutrition icon for a catalog product without a specific icon', () => {
+    expect(groceryIcon('BCAA')).toBe('💪');
+  });
+
+  it('should return the specific icon of a sports nutrition product', () => {
+    expect(groceryIcon('whey')).toBe('🥛');
+  });
+
   it('should fall back to the cart emoji for a custom product outside the catalog', () => {
     expect(groceryIcon('mon article perso')).toBe('🛒');
   });

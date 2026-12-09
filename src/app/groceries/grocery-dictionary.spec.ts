@@ -48,6 +48,7 @@ describe('categoryOf', () => {
   it('should find the category of a known product, ignoring case and accents', () => {
     expect(categoryOf('Carotte')).toBe('Fruits & légumes');
     expect(categoryOf('BEURRE')).toBe('Crémerie & œufs');
+    expect(categoryOf('whey')).toBe('Nutrition sportive');
   });
 
   it('should return null for a product absent from the catalog', () => {

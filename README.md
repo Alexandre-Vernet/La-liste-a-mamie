@@ -6,7 +6,7 @@
 
 Une application de liste de courses simple, rapide et agréable à utiliser — avec
 quantités, suggestions de produits, un rappel des produits souvent achetés, un
-catalogue de 554 produits (alimentaire et non-alimentaire) classés par rayon,
+catalogue de 572 produits (alimentaire et non-alimentaire) classés par rayon,
 chacun avec son emoji, les fruits et légumes triés par saison, et une
 installation en PWA.
 
@@ -70,11 +70,11 @@ dans la liste que dans le catalogue.
 
 ## Le catalogue de produits
 
-La page « Produits » regroupe les 554 produits du catalogue par rayon — fruits &
+La page « Produits » regroupe les 572 produits du catalogue par rayon — fruits &
 légumes, crémerie, boulangerie, viandes & poissons, épicerie salée/sucrée, boissons,
-surgelés, hygiène & entretien, mais aussi **bébé, animaux et droguerie &
-bricolage** pour les courses qui ne sont pas que alimentaires. Chaque produit
-s'ajoute à la liste en un clic.
+nutrition sportive (whey, créatine, beurre de cacahuète…), surgelés, hygiène &
+entretien, mais aussi **bébé, animaux et droguerie & bricolage** pour les courses
+qui ne sont pas que alimentaires. Chaque produit s'ajoute à la liste en un clic.
 
 <p align="center">
   <img src="docs/screenshots/catalog-light.png" width="260" alt="Catalogue de produits groupé par rayon, avec navigation rapide entre rayons" />

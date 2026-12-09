@@ -10,6 +10,7 @@ const CATEGORY_FALLBACK_ICONS: Readonly<Record<string, string>> = {
   'Épicerie salée': '🧂',
   'Épicerie sucrée': '🍬',
   Boissons: '🥤',
+  'Nutrition sportive': '💪',
   Surgelés: '🧊',
   'Hygiène & entretien': '🧼',
   Bébé: '👶',
@@ -365,6 +366,22 @@ const PRODUCT_ICONS: ReadonlyArray<readonly [string, string]> = [
   ['vin rouge', '🍷'],
   ['vodka', '🥃'],
   ['whisky', '🥃'],
+
+  // Sports nutrition
+  ['barre protéinée', '🍫'],
+  ['beurre de cacahuète', '🥜'],
+  ['boisson isotonique', '🧃'],
+  ['créatine', '🧪'],
+  ['gainer', '🥤'],
+  ['oméga 3', '💊'],
+  ['poudre protéinée', '🥛'],
+  ['pré-workout', '⚡'],
+  ['protéine de pois', '🫛'],
+  ['protéine végétale', '🌱'],
+  ['shaker', '🥤'],
+  ['spiruline', '🌿'],
+  ['whey', '🥛'],
+  ['whey isolate', '🥛'],
 
   // Frozen
   ['bâtonnets de poisson', '🐟'],
