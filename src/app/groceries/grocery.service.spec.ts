@@ -71,6 +71,17 @@ describe('GroceryService', () => {
     expect(service.visible().map((g) => g.id)).toEqual([id]);
   });
 
+  it('should let add() put a purchased grocery back on the list instead of refusing it', () => {
+    const service = TestBed.inject(GroceryService);
+    service.add('Pain');
+    const id = service.visible()[0].id;
+    service.toggle(id);
+
+    expect(service.add('Pain')).toBe(true);
+    expect(service.visible().map((g) => g.id)).toEqual([id]);
+    expect(service.containsActive('Pain')).toBe(true);
+  });
+
   it('should not reactivate a grocery that is not on the list, or already active', () => {
     const service = TestBed.inject(GroceryService);
 

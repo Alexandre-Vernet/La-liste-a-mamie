@@ -63,7 +63,7 @@ export class GroceryListPage {
     const candidates = emojiMatches.length > 0 ? emojiMatches : suggestGroceryNames(query);
 
     return candidates
-      .filter((name) => !this.groceryService.contains(name))
+      .filter((name) => !this.groceryService.containsActive(name))
       .map((name) => ({ name, icon: groceryIcon(name) }));
   });
 

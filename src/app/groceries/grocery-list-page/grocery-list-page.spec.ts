@@ -44,6 +44,32 @@ describe('GroceryListPage', () => {
     expect(service.visible()[0].name).toBe('Lait');
   });
 
+  it('should let the user re-add a purchased item by typing its name again', async () => {
+    const service = TestBed.inject(GroceryService);
+    service.add('Pain');
+    const id = service.visible()[0].id;
+    service.toggle(id);
+
+    const fixture = TestBed.createComponent(GroceryListPage);
+    await fixture.whenStable();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[aria-label="Nouvel article"]',
+    );
+    input.value = 'Pain';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const form: HTMLFormElement = fixture.nativeElement.querySelector('form.new');
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.containsActive('Pain')).toBe(true);
+    expect(service.visible().map((g) => g.id)).toEqual([id]);
+    expect(fixture.nativeElement.querySelector('.error')).toBeNull();
+  });
+
   it('should adjust quantity and drop the item when decremented below one', () => {
     const service = TestBed.inject(GroceryService);
     service.add('Pommes');
@@ -102,6 +128,60 @@ describe('GroceryListPage', () => {
 
     const service = TestBed.inject(GroceryService);
     expect(service.visible().some((item) => item.name === 'beurre')).toBe(true);
+  });
+
+  it('should suggest an already purchased product again, and reactivate it on click', async () => {
+    const service = TestBed.inject(GroceryService);
+    service.add('beurre');
+    const id = service.visible()[0].id;
+    service.toggle(id);
+
+    const fixture = TestBed.createComponent(GroceryListPage);
+    await fixture.whenStable();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[aria-label="Nouvel article"]',
+    );
+    input.value = 'beu';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const suggestionButtons: HTMLButtonElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('.suggestion'),
+    );
+    const beurreButton = suggestionButtons.find(
+      (button) => button.querySelector('.suggestion-name')?.textContent?.trim() === 'beurre',
+    );
+    expect(beurreButton).toBeTruthy();
+
+    beurreButton!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(service.containsActive('beurre')).toBe(true);
+    expect(service.visible().map((g) => g.id)).toEqual([id]);
+  });
+
+  it('should not suggest a product that is already on the list and not yet purchased', async () => {
+    const service = TestBed.inject(GroceryService);
+    service.add('beurre');
+
+    const fixture = TestBed.createComponent(GroceryListPage);
+    await fixture.whenStable();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[aria-label="Nouvel article"]',
+    );
+    input.value = 'beu';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const suggestionNames = Array.from(
+      fixture.nativeElement.querySelectorAll('.suggestion-name'),
+    ).map((el) => (el as HTMLElement).textContent?.trim());
+    expect(suggestionNames).not.toContain('beurre');
   });
 
   it('should highlight the first suggestion with arrow down and add it on Enter', async () => {

@@ -141,11 +141,6 @@ export class GrocerySeasonPage {
       return;
     }
 
-    if (this.groceryService.contains(name)) {
-      this.groceryService.reactivate(name);
-      return;
-    }
-
     this.groceryService.add(name);
   }
 

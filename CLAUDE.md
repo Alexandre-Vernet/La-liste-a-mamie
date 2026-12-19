@@ -19,10 +19,13 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   pas encore achetés : à utiliser pour tout ce qui doit refléter « reste à
   acheter » (ex. surlignage `.added` dans `GroceryCatalogPage`/`GrocerySeasonPage`).
   `reactivate(name)` remet un article déjà acheté (mais pas encore vidé via
-  « vider ») en « à acheter » (`done: false`) sans créer de doublon — nécessaire
-  car `add()` refuse toujours un nom déjà présent dans la liste, même acheté :
-  resélectionner depuis le catalogue/« De saison » un produit acheté doit passer
-  par `reactivate()`, jamais par `add()`.
+  « vider ») en « à acheter » (`done: false`) sans créer de doublon. `add()`
+  l'appelle en interne : ajouter un nom déjà présent mais acheté réactive
+  l'article existant plutôt que d'échouer — `add()` ne refuse que les noms déjà
+  présents et pas encore achetés (anti-doublon réel). `GroceryCatalogPage`/
+  `GrocerySeasonPage` peuvent donc appeler `add()` indifféremment pour un
+  produit absent de la liste ou déjà acheté ; seul le retrait d'un produit actif
+  passe par `removeByName()`.
 - `src/app/groceries/grocery-storage.ts` — fonction pure `parseStoredGroceries()` :
   relit la liste du `localStorage` sans lui faire confiance (JSON invalide, ancien
   format, champ manquant, quantité hors bornes) et la répare ou écarte l'entrée.
@@ -60,7 +63,11 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   (déjà exclus s'ils sont dans la liste) ; un clic les ajoute directement via
   `groceryService.add()`, sans confirmation ni annulation (ce n'est pas une
   suppression). La section disparaît d'elle-même quand il n'y a plus de
-  suggestion à afficher. Les suggestions s'affichent
+  suggestion à afficher. Les suggestions de saisie (`suggestions`) filtrent par
+  `GroceryService.containsActive()` — pas `contains()` : un produit déjà dans la
+  liste mais pas encore acheté n'est pas suggéré, mais un produit acheté l'est à
+  nouveau, au même titre qu'un produit jamais ajouté (cliquer dessus le réactive
+  via `add()`, voir plus haut). Les suggestions s'affichent
   dans un panneau flottant (`.suggestions`, positionné en `absolute` sous le champ
   via un conteneur `.search` en `position: relative`) avec icône + nom par ligne —
   pas de pastilles (« badges ») côte à côte : ne pas réintroduire ce pattern. Les
@@ -83,10 +90,9 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   produit déjà acheté (coché dans « Ma liste ») n'est **pas** surligné ici : il
   reste visuellement identique à un produit absent de la liste, pour ne pas
   laisser croire qu'il reste à acheter — mais un clic dessus le remet en « à
-  acheter » via `GroceryService.reactivate()` (pas `add()`, qui échouerait
-  silencieusement sur ce nom déjà présent dans la liste). `GrocerySeasonPage`
-  (page « De saison ») suit le même principe, via `containsActive()`/
-  `reactivate()` également.
+  acheter » via `GroceryService.add()`, qui réactive l'article existant au lieu
+  d'échouer (voir `reactivate()` plus haut). `GrocerySeasonPage` (page « De
+  saison ») suit le même principe, via `containsActive()`/`add()` également.
 - `src/app/bottom-nav/` — menu de navigation fixé en bas d'écran (style mobile),
   pour passer d'une page à l'autre.
 - `src/app/theme/theme.service.ts` — thème `light`/`dark` uniquement (pas d'option

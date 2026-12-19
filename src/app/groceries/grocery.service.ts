@@ -42,7 +42,12 @@ export class GroceryService {
 
   /** Names of items still to buy, excluding those already marked as purchased. */
   readonly activeNames = computed(
-    () => new Set(this.items().filter((i) => !i.done).map((i) => normalize(i.name))),
+    () =>
+      new Set(
+        this.items()
+          .filter((i) => !i.done)
+          .map((i) => normalize(i.name)),
+      ),
   );
 
   /** Products added often enough to count as a habit, not currently on the list. */
@@ -60,11 +65,20 @@ export class GroceryService {
     });
   }
 
+  /**
+   * Adds a new item, or puts it back on the list if it was already there but
+   * marked as purchased (see `reactivate`). Refuses only a name already
+   * present and not yet purchased.
+   */
   add(name: string): boolean {
     const trimmed = this.clampName(name);
 
-    if (!trimmed || this.hasName(trimmed)) {
+    if (!trimmed || this.activeNames().has(normalize(trimmed))) {
       return false;
+    }
+
+    if (this.reactivate(trimmed)) {
+      return true;
     }
 
     this.items.update((items) => [
@@ -130,8 +144,9 @@ export class GroceryService {
   }
 
   /**
-   * Puts an already-purchased item back on the list (e.g. re-selecting it from
-   * the catalogue). Returns `false` if no purchased item has that name.
+   * Puts an already-purchased item back on the list (used internally by
+   * `add`, e.g. re-selecting it from the catalogue or typing its name again).
+   * Returns `false` if no purchased item has that name.
    */
   reactivate(name: string): boolean {
     const normalized = normalize(name);

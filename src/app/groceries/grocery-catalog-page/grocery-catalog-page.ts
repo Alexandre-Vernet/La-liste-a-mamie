@@ -123,11 +123,6 @@ export class GroceryCatalogPage {
       return;
     }
 
-    if (this.groceryService.contains(name)) {
-      this.groceryService.reactivate(name);
-      return;
-    }
-
     this.groceryService.add(name);
   }
 
