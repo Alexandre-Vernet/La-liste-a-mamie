@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.alexandrevernet.lalisteamamie",
+      "sha256_cert_fingerprints": [
+        "D3:A6:25:73:99:09:4F:90:2C:EC:F0:74:9E:D8:3D:03:0D:FE:CC:7C:55:C4:51:0C:4E:1B:25:64:6E:03:AD:6A"
+      ]
+    }
+  }
+]
