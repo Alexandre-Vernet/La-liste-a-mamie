@@ -1,0 +1,63 @@
+{
+  "packageId": "fr.alexandrevernet.lalisteamamie",
+  "host": "la-liste-a-mamie.alexandre-vernet.fr",
+  "name": "La liste à mamie",
+  "launcherName": "Liste à mamie",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#f6f3ee",
+  "themeColorDark": "#141311",
+  "navigationColor": "#f6f3ee",
+  "navigationColorDark": "#141311",
+  "navigationDividerColor": "#f6f3ee",
+  "navigationDividerColorDark": "#141311",
+  "backgroundColor": "#f6f3ee",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/launchericon-512x512.png",
+  "maskableIconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/maskable-icon-512x512.png",
+  "monochromeIconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/monochrome-icon-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:/Users/Alex/.android-keystores/la-liste-a-mamie-upload.jks",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Ma liste",
+      "shortName": "Ma liste",
+      "url": "/",
+      "chosenIconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/launchericon-96x96.png"
+    },
+    {
+      "name": "Produits",
+      "shortName": "Produits",
+      "url": "/produits",
+      "chosenIconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/launchericon-96x96.png"
+    },
+    {
+      "name": "De saison",
+      "shortName": "De saison",
+      "url": "/saison",
+      "chosenIconUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/icons/android/launchericon-96x96.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://la-liste-a-mamie.alexandre-vernet.fr/",
+  "minSdkVersion": 24,
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

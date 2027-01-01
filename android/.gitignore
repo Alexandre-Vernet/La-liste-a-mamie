@@ -1,0 +1,13 @@
+# Sorties de build Gradle / Bubblewrap
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.idsig
+
+# Jamais de clé de signature dans le dépôt
+*.jks
+*.keystore
+dist/

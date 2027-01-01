@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "android:build": "node scripts/build-android.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.0",
