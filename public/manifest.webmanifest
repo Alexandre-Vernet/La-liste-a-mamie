@@ -7,9 +7,53 @@
   "orientation": "portrait",
   "theme_color": "#a06f5c",
   "background_color": "#f6f3ee",
+  "id": "/",
   "scope": "./",
   "start_url": "./",
+  "categories": ["shopping", "food", "lifestyle", "productivity"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Ma liste",
+      "short_name": "Ma liste",
+      "description": "Voir ma liste de courses",
+      "url": "./",
+      "icons": [{ "src": "icons/android/launchericon-96x96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Produits",
+      "short_name": "Produits",
+      "description": "Parcourir le catalogue de produits",
+      "url": "./produits",
+      "icons": [{ "src": "icons/android/launchericon-96x96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "De saison",
+      "short_name": "De saison",
+      "description": "Fruits et légumes de saison",
+      "url": "./saison",
+      "icons": [{ "src": "icons/android/launchericon-96x96.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ],
   "icons": [
+      {
+        "src": "icons/android/maskable-icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "icons/android/maskable-icon-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "icons/android/monochrome-icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "monochrome"
+      },
       {
         "src": "icons/windows/SmallTile.scale-100.png",
         "sizes": "71x71"

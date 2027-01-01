@@ -121,6 +121,11 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   avant que l'app ne se charge) : garder les deux synchronisés si le domaine
   change. Chaque route ajoutée doit avoir un `title` et une `data.description`
   pour rester correctement référencée.
+- `src/app/privacy-page/` — page « Confidentialité » (route `/confidentialite`),
+  déclarée comme politique de confidentialité sur la fiche Google Play. Pas dans
+  le menu du bas : accessible par un lien discret (`.legal-link`) sous la liste de
+  `GroceryListPage`. À mettre à jour si l'app se met à collecter ou transmettre une
+  donnée, ou à demander une autorisation Android.
 - `src/app/app.ts` / `app.html` / `app.scss` — coquille de l'app : `<router-outlet>` +
   menu du bas. Ne contient aucune logique métier.
 - `src/app/app.routes.ts` — déclaration des routes (une page = un composant).
@@ -129,11 +134,16 @@ filtrer la liste et vider les articles achetés. Les données sont persistées d
   styles dans chaque page.
 - `public/manifest.webmanifest`, `public/icons/` — manifeste et icônes de la PWA.
 - `public/robots.txt`, `public/sitemap.xml` — référencement : autorisent
-  l'indexation et déclarent les trois routes (`/`, `/produits`, `/saison`).
+  l'indexation et déclarent les routes (`/`, `/produits`, `/saison`,
+  `/confidentialite`).
   `public/og-image.png` (1200×630, générée par
   `scripts/generate-og-image.py`, à relancer si le logo change) — image
   utilisée par les balises Open Graph/Twitter Card de `src/index.html` pour
   l'aperçu affiché au partage d'un lien vers l'app.
+- `public/.well-known/assetlinks.json` — Digital Asset Links de l'app Android
+  (voir [Android (Google Play)](#android-google-play)).
+- `android/` — app Android (TWA) générée par Bubblewrap, voir
+  [Android (Google Play)](#android-google-play) et `android/README.md`.
 - `ngsw-config.json` — configuration du service worker (fichiers mis en cache).
 - `Dockerfile` / `nginx.conf` — image de production (build Angular servi par nginx).
   `nginx.conf` sert `index.html`, `ngsw.json`, `ngsw-worker.js` et le manifeste en
@@ -150,6 +160,7 @@ npm start          # ng serve — lance l'app en local
 npm test           # ng test — lance les tests (Vitest)
 npm run e2e        # playwright test — tests de bout en bout (lance ng serve sur :4300)
 npm run build      # ng build — build de production
+npm run android:build  # AAB + APK signés (ANDROID_KEYSTORE_PASSWORD requis)
 npx prettier --write "src/**/*.{ts,html,scss}"   # formatage
 ```
 
@@ -329,6 +340,40 @@ L'application est installable et fonctionne hors-ligne grâce à
   supportent pas l'API). Le service est instancié au démarrage via
   `provideAppInitializer` dans `app.config.ts` (pas de composant dédié, rien à
   afficher) ; `App` n'en a donc pas besoin dans son template.
+
+## Android (Google Play)
+
+L'app Android est une **Trusted Web Activity** générée par Bubblewrap : elle ouvre
+le site de production en plein écran via Chrome, sans embarquer le code de l'app.
+Un changement de l'app web n'exige donc **aucune** republication sur le Store.
+Détails (build, version, empreintes) : `android/README.md`.
+
+- `android/twa-manifest.json` est la source de vérité ; le reste de `android/` est
+  généré par `npx @bubblewrap/cli update --skipVersionUpgrade` (ne pas éditer
+  `android/app/` à la main, ce serait écrasé). Après toute modification de
+  `twa-manifest.json`, lancer cette commande (qui met aussi à jour
+  `manifest-checksum.txt`) ; `bubblewrap update` télécharge les icônes depuis le site
+  de **production**.
+- Chaque AAB envoyé sur Google Play doit avoir un `appVersionCode` strictement
+  supérieur au précédent.
+- `npm run android:build` (`scripts/build-android.mjs`) passe directement par
+  Gradle puis signe avec `jarsigner`/`apksigner` : `bubblewrap build` exige les
+  « command-line tools » du SDK, absents d'une installation Android Studio
+  standard.
+- La clé d'upload n'est **jamais** dans le dépôt (`~/.android-keystores/`, `*.jks`
+  ignorés). Les mots de passe passent par l'environnement, jamais en argument.
+- `public/.well-known/assetlinks.json` doit contenir le même `package_name` que
+  `twa-manifest.json` et l'empreinte SHA-256 de **chaque** clé qui signe l'app
+  (clé d'upload et clé Play App Signing) — sinon l'app s'ouvre avec une barre d'URL.
+  `src/android-twa.spec.ts` vérifie la cohérence des deux fichiers ;
+  `nginx.conf` le sert en JSON sans jamais retomber sur `index.html`.
+- Icônes : les icônes `maskable`/`monochrome` du manifeste et les visuels de la fiche
+  (`android/store/`) sont générés par `scripts/generate-android-assets.py` ; les
+  captures de la fiche par `scripts/capture-store-screenshots.mjs` (1080×1920 :
+  Google refuse un ratio supérieur à 2:1). `src/pwa-manifest.spec.ts` vérifie que
+  chaque icône du manifeste existe avec la taille déclarée.
+- Une nouvelle page principale = l'ajouter aussi aux `shortcuts` de
+  `manifest.webmanifest` et de `android/twa-manifest.json`.
 
 ## Règles de base TypeScript
 

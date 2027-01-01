@@ -1,11 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { GroceryListPage } from './grocery-list-page';
 import { GroceryService } from '../grocery.service';
 
 describe('GroceryListPage', () => {
   beforeEach(async () => {
     localStorage.clear();
-    await TestBed.configureTestingModule({ imports: [GroceryListPage] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [GroceryListPage],
+      providers: [provideRouter([])],
+    }).compileComponents();
   });
 
   it('should render the title', async () => {

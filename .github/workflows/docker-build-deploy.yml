@@ -19,6 +19,8 @@ env:
 jobs:
     tests:
         uses: ./.github/workflows/test.yml
+        # Transmet les secrets ANDROID_KEYSTORE_* au job android, pour signer l'AAB.
+        secrets: inherit
 
     build-push-images:
         needs: tests

@@ -1,0 +1,6 @@
+# Bubblewrap compare le SHA-1 de twa-manifest.json à manifest-checksum.txt : le
+# fichier doit garder les mêmes octets (fins de ligne LF) sur tous les postes.
+twa-manifest.json -text
+manifest-checksum.txt -text
+gradlew text eol=lf
+*.bat text eol=crlf

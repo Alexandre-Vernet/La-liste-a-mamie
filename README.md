@@ -159,6 +159,31 @@ Badging API).
   <img src="docs/screenshots/pwa-update-toast.png" width="320" alt="Bandeau « Nouvelle version disponible » avec bouton Recharger" />
 </p>
 
+## Sur Android (Google Play)
+
+L'application est aussi packagée pour le Google Play Store, sous forme de
+[Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity) :
+une app Android qui ouvre le site en plein écran, avec une icône adaptative, des
+raccourcis (appui long sur l'icône : « Ma liste », « Produits », « De saison ») et
+des barres système aux couleurs du thème. Elle ne demande aucune autorisation, et
+chaque déploiement du site la met à jour automatiquement. Tout ce qui concerne le
+build et la publication est décrit dans [`android/README.md`](./android/README.md).
+
+<p align="center">
+  <img src="docs/screenshots/android-launcher-icon.png" width="140" alt="Icône adaptative de l'app dans le lanceur Android" />
+</p>
+
+## Confidentialité
+
+Aucune donnée collectée, aucun compte, aucune publicité : la liste reste sur
+l'appareil. La page [`/confidentialite`](https://la-liste-a-mamie.alexandre-vernet.fr/confidentialite),
+accessible par un lien discret sous la liste, le détaille. C'est aussi la politique de
+confidentialité déclarée sur la fiche Google Play.
+
+<p align="center">
+  <img src="docs/screenshots/privacy-page.png" width="260" alt="Page Confidentialité : aucune donnée collectée, données stockées uniquement sur l'appareil" />
+</p>
+
 ## Responsive
 
 L'application reste utilisable et lisible du petit téléphone au grand écran, avec la
@@ -177,6 +202,7 @@ Animations et transitions soignées tout du long, respectueuses de
 - [Vitest](https://vitest.dev) pour les tests unitaires
 - Service worker (`@angular/service-worker`) pour le support PWA
 - SCSS, sans framework CSS
+- [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) pour l'app Android (TWA)
 
 ## Démarrer le projet
 
@@ -191,6 +217,7 @@ Autres commandes utiles :
 npm test           # tests unitaires (Vitest)
 npm run e2e        # tests de bout en bout (Playwright, desktop + mobile)
 npm run build      # build de production (dist/la-liste-a-mamie)
+npm run android:build  # AAB signé pour Google Play (voir android/README.md)
 ```
 
 ## Contribuer

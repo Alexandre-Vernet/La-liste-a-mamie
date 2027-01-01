@@ -57,4 +57,22 @@ describe('App', () => {
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('De saison');
   });
+
+  it('should open the privacy policy from the link under the grocery list', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const privacyLink: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      'a[href="/confidentialite"]',
+    );
+    privacyLink.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Confidentialité');
+    expect(router.url).toBe('/confidentialite');
+  });
 });

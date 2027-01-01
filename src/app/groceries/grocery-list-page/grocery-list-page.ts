@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Filter, Grocery } from '../grocery.model';
 import { GroceryService } from '../grocery.service';
 import { GroceryItem } from '../grocery-item/grocery-item';
@@ -31,7 +32,7 @@ const UNDO_DURATION_MS = 5000;
 
 @Component({
   selector: 'app-grocery-list-page',
-  imports: [GroceryItem],
+  imports: [GroceryItem, RouterLink],
   templateUrl: './grocery-list-page.html',
   styleUrl: './grocery-list-page.scss',
 })

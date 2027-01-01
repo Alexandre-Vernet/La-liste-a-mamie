@@ -35,5 +35,14 @@ export const routes: Routes = [
         'Découvrez quels fruits et légumes sont de saison en ce moment et ajoutez-les directement à votre liste de courses.',
     },
   },
+  {
+    path: 'confidentialite',
+    loadComponent: () => import('./privacy-page/privacy-page').then((m) => m.PrivacyPage),
+    title: 'Confidentialité – La liste à mamie',
+    data: {
+      description:
+        'Politique de confidentialité de La liste à mamie : aucune donnée personnelle collectée, votre liste de courses reste uniquement sur votre appareil.',
+    },
+  },
   { path: '**', redirectTo: '' },
 ];
