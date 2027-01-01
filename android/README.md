@@ -67,3 +67,28 @@ Après le premier envoi d'un AAB :
 
 Vérification : <https://developers.google.com/digital-asset-links/tools/generator>
 ou `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://la-liste-a-mamie.alexandre-vernet.fr&relation=delegate_permission/common.handle_all_urls`.
+
+## AAB produit par la CI (GitHub Actions)
+
+Le job `android` de `.github/workflows/test.yml` construit l'AAB à chaque PR et sur
+`main`, et le publie en artefact **`android-aab`** (onglet _Actions_ → le run →
+_Artifacts_, conservé 30 jours).
+
+Pour que cet AAB soit **signé** (donc accepté par Google Play), ajouter ces secrets
+au dépôt (_Settings_ → _Secrets and variables_ → _Actions_) :
+
+| Secret                      | Valeur                                                  |
+| --------------------------- | ------------------------------------------------------- |
+| `ANDROID_KEYSTORE_BASE64`   | le fichier `.jks` encodé en base64 (voir ci-dessous)    |
+| `ANDROID_KEYSTORE_PASSWORD` | mot de passe du keystore                                |
+| `ANDROID_KEY_PASSWORD`      | mot de passe de la clé (identique ici, peut être omis) |
+
+Encoder la clé (PowerShell), puis coller le contenu du presse-papiers dans le secret :
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\.android-keystores\la-liste-a-mamie-upload.jks")) | Set-Clipboard
+```
+
+Sans ces secrets (ou sur une PR venant d'un fork), la CI produit
+`la-liste-a-mamie-unsigned.aab` avec un avertissement : le build est vérifié, mais
+ce fichier ne peut pas être envoyé sur Google Play.
