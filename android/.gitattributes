@@ -2,3 +2,5 @@
 # fichier doit garder les mêmes octets (fins de ligne LF) sur tous les postes.
 twa-manifest.json -text
 manifest-checksum.txt -text
+gradlew text eol=lf
+*.bat text eol=crlf
